@@ -1,224 +1,240 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AURA DENTAL STUDIO — Alta Estética & Odontología Digital</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
-  <script src="https://cloudflare.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #070B14;
-      --accent-cyan: #38BDF8;
-      --accent-gold: #E2C792;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-dark);
+      background: #060913;
       color: #F8FAFC;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
+      line-height: 1.6;
     }
-    .font-serif-editorial {
-      font-family: 'Playfair Display', serif;
+    a { text-decoration: none; color: inherit; }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Navbar Glassmorphism */
+    header {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      width: 92%; max-width: 1120px; z-index: 100;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .glass {
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .logo { font-weight: 700; letter-spacing: 2px; font-size: 14px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 12px #38BDF8; }
+    nav { display: flex; gap: 28px; font-size: 14px; color: #CBD5E1; }
+    nav a:hover { color: #38BDF8; }
+    .btn-nav {
+      background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+      color: #060913; font-weight: 700; font-size: 13px;
+      padding: 10px 22px; border-radius: 999px; transition: 0.3s;
     }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    .btn-nav:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+
+    /* Hero Section */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+      background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.14), transparent 60%);
     }
-    .glass-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(56, 189, 248, 0.4);
-      box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.2);
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+    .badge {
+      display: inline-block; padding: 8px 18px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7DD3FC; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px;
     }
-    .btn-glow {
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s ease;
+    h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.08; font-weight: 600; margin-bottom: 24px; }
+    .gradient-text {
+      font-style: italic;
+      background: linear-gradient(90deg, #38BDF8, #FFFFFF, #FDE68A);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .btn-glow::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 40%;
-      height: 200%;
-      background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
-      transform: rotate(25deg);
-      transition: all 0.6s ease;
+    .hero p { color: #94A3B8; font-size: clamp(16px, 2vw, 20px); max-width: 640px; margin: 0 auto 40px; font-weight: 300; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .btn-primary {
+      background: #FFFFFF; color: #060913; font-weight: 700; font-size: 15px;
+      padding: 16px 34px; border-radius: 999px; transition: 0.3s;
     }
-    .btn-glow:hover::after {
-      left: 130%;
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,255,255,0.2); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+      color: #FFFFFF; font-weight: 600; font-size: 15px;
+      padding: 16px 34px; border-radius: 999px; transition: 0.3s;
     }
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+    /* Stats */
+    .stats {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: rgba(15, 23, 42, 0.4); padding: 48px 24px;
     }
-    .ba-container {
-      position: relative;
-      overflow: hidden;
-      user-select: none;
-      cursor: ew-resize;
+    .stats-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px; text-align: center;
     }
-    .ba-after {
-      position: absolute;
-      inset: 0;
-      width: 50%;
-      overflow: hidden;
+    .stat-num { font-size: 38px; color: #38BDF8; font-weight: 600; }
+    .stat-label { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #94A3B8; margin-top: 4px; }
+
+    /* Sections & Cards */
+    .section { max-width: 1120px; margin: 0 auto; padding: 96px 24px; }
+    .sec-tag { color: #38BDF8; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; display: block; margin-bottom: 10px; }
+    h2 { font-size: clamp(30px, 4.5vw, 48px); line-height: 1.15; margin-bottom: 48px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 24px; padding: 36px; transition: 0.4s ease;
     }
-    .ba-handle {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: #38BDF8;
-      box-shadow: 0 0 15px #38BDF8;
-      pointer-events: none;
+    .card:hover { transform: translateY(-8px); border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .card-num {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: rgba(56, 189, 248, 0.12); color: #38BDF8;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 24px;
+    }
+    .card h3 { font-size: 21px; margin-bottom: 12px; }
+    .card p { color: #94A3B8; font-size: 14px; margin-bottom: 24px; }
+    .card-link { color: #38BDF8; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Slider Antes / Después */
+    .ba-wrap { background: rgba(15, 23, 42, 0.5); padding: 96px 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .ba-box {
+      position: relative; max-width: 960px; height: 440px; margin: 0 auto;
+      border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12);
+      cursor: ew-resize; user-select: none;
+    }
+    .ba-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ba-layer img { width: 100%; height: 100%; object-fit: cover; }
+    .ba-before { position: absolute; inset: 0; width: 50%; overflow: hidden; border-right: 3px solid #38BDF8; }
+    .ba-before img { width: 960px; max-width: none; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2); }
+    .ba-pill {
+      position: absolute; bottom: 24px; left: 24px;
+      background: rgba(6, 9, 19, 0.8); backdrop-filter: blur(10px);
+      padding: 10px 18px; border-radius: 14px; font-size: 13px; border: 1px solid rgba(255,255,255,0.15);
+    }
+    .ba-pill.right { left: auto; right: 24px; border-color: rgba(56,189,248,0.4); color: #7DD3FC; }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #38BDF8; color: #060913; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px #38BDF8; pointer-events: none;
+    }
+
+    /* Form */
+    .form-box {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.8));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 28px; padding: 48px 36px; max-width: 720px; margin: 0 auto;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .full { grid-column: span 2; }
+    label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #94A3B8; margin-bottom: 8px; }
+    input, select {
+      width: 100%; padding: 14px 16px; border-radius: 12px;
+      background: #060913; border: 1px solid rgba(255,255,255,0.12);
+      color: #FFFFFF; font-size: 14px; font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: #38BDF8; }
+    .btn-submit {
+      width: 100%; padding: 16px; border-radius: 12px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #38BDF8, #22D3EE);
+      color: #060913; font-weight: 700; font-size: 15px; margin-top: 8px;
+    }
+    .success-msg {
+      display: none; margin-top: 20px; padding: 16px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6EE7B7; text-align: center; font-size: 14px;
+    }
+
+    /* WhatsApp Float */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 99;
+      background: #10B981; color: #060913; font-weight: 700; font-size: 14px;
+      padding: 14px 24px; border-radius: 999px; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+      transition: 0.3s;
+    }
+    .wa-float:hover { transform: scale(1.06); }
+    footer { text-align: center; padding: 36px; color: #64748B; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    @media (max-width: 700px) {
+      nav { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full { grid-column: span 1; }
+      .ba-box { height: 320px; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-400 selection:text-slate-950">
+<body>
 
-  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-6xl glass rounded-full px-6 py-3.5 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2.5">
-      <span class="w-3 h-3 rounded-full bg-sky-400 animate-pulse"></span>
-      <span class="font-semibold tracking-wider text-sm uppercase">Aura <span class="text-sky-400">Dental</span></span>
-    </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
-      <a href="#servicios" class="hover:text-white transition">Especialidades</a>
-      <a href="#resultados" class="hover:text-white transition">Antes y Después</a>
-      <a href="#agendar" class="hover:text-white transition">Valoración 3D</a>
+  <header>
+    <a href="#" class="logo"><span class="dot"></span> AURA <span style="color:#38BDF8">DENTAL</span></a>
+    <nav>
+      <a href="#servicios">Especialidades</a>
+      <a href="#resultados">Antes y Después</a>
+      <a href="#agendar">Valoración 3D</a>
     </nav>
-    <a href="#agendar" class="btn-glow bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full hover:bg-sky-300">
-      Valoración VIP
-    </a>
+    <a href="#agendar" class="btn-nav">Valoración VIP</a>
   </header>
 
-  <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden">
+  <section class="hero">
     <canvas id="hero-canvas"></canvas>
-    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#070B14]/40 to-[#070B14] pointer-events-none"></div>
+    <div class="hero-content">
+      <span class="badge">✦ Arquitectura de Sonrisas · Escáner 3D Sin Dolor</span>
+      <h1 class="serif">Diseñamos la sonrisa que <br><span class="gradient-text">transforma tu presencia.</span></h1>
+      <p>Combinamos inteligencia artificial, diseño digital 3D y micro-odontología estética para lograr resultados naturales en menos citas y sin molestias.</p>
+      <div class="hero-btns">
+        <a href="#agendar" class="btn-primary">Simular mi Nueva Sonrisa →</a>
 
-    <div class="relative z-10 max-w-5xl mx-auto text-center">
-      <div class="hero-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs uppercase tracking-widest text-sky-300 mb-8">
-        <span>✦ Arquitectura de Sonrisas · Escáner 3D Sin Dolor</span>
-      </div>
-      <h1 class="hero-reveal font-serif-editorial text-4xl sm:text-6xl md:text-7xl font-medium leading-[1.08] tracking-tight mb-6">
-        Diseñamos la sonrisa que <br class="hidden sm:block" />
-        <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-white to-amber-200">
-          transforma tu presencia.
-        </span>
-      </h1>
-      <p class="hero-reveal text-slate-400 text-base sm:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-        Combinamos inteligencia artificial, diseño digital 3D y micro-odontología estética para lograr resultados naturales en menos citas y sin molestias.
-      </p>
-      <div class="hero-reveal flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#agendar" class="btn-glow w-full sm:w-auto px-8 py-4 rounded-full bg-white text-slate-950 font-semibold text-sm tracking-wide hover:bg-sky-50">
-          Simular mi Nueva Sonrisa →
-        </a>
-        <a href="#resultados" class="w-full sm:w-auto px-8 py-4 rounded-full glass text-white font-medium text-sm hover:bg-white/10 transition">
-          Ver Casos Reales
-        </a>
-      </div>
-    </div>
-  </section>
+Ver Casos Reales
 
-  <section class="py-12 border-y border-white/5 bg-slate-950/50">
-    <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-      <div class="stat-item">
-        <p class="font-serif-editorial text-3xl sm:text-4xl text-sky-400">+2,400</p>
-        <p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Sonrisas Diseñadas</p>
-      </div>
-      <div class="stat-item">
-        <p class="font-serif-editorial text-3xl sm:text-4xl text-amber-200">100%</p>
-        <p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Escaneo Digital 3D</p>
-      </div>
-      <div class="stat-item">
-        <p class="font-serif-editorial text-3xl sm:text-4xl text-white">48 hrs</p>
-        <p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Diseño Preliminar</p>
-      </div>
-      <div class="stat-item">
-        <p class="font-serif-editorial text-3xl sm:text-4xl text-sky-400">4.9 ★</p>
-        <p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Satisfacción Pacientes</p>
-      </div>
-    </div>
-  </section>
++2,400Sonrisas Diseñadas
+100%Escaneo Digital 3D
+48 hrsDiseño Preliminar
+4.9 ★Satisfacción Pacientes
 
-  <section id="servicios" class="py-24 px-6 max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-      <div>
-        <span class="text-xs uppercase tracking-widest text-sky-400">Tratamientos de Autor</span>
-        <h2 class="font-serif-editorial text-3xl sm:text-5xl mt-2">Ciencia y arte en cada detalle.</h2>
-      </div>
-      <p class="text-slate-400 max-w-md text-sm leading-relaxed">
-        Protocolos personalizados de mínima invasión diseñados digitalmente antes de tocar un solo diente.
-      </p>
-    </div>
+Tratamientos de Autor
+Ciencia y arte en cada detalle.
 
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="glass-card rounded-3xl p-8 service-card">
-        <div class="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 text-xl mb-6">01</div>
-        <h3 class="text-xl font-semibold mb-3">Carillas de Porcelana Ultra-Finas</h3>
-        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-          Láminas cerámicas hechas a medida sin desgaste agresivo. Brillo, textura y translucidez idénticos al esmalte natural.
-        </p>
-        <a href="#agendar" class="text-xs uppercase tracking-wider text-sky-400 font-semibold hover:underline">Consultar caso →</a>
-      </div>
 
-      <div class="glass-card rounded-3xl p-8 service-card">
-        <div class="w-12 h-12 rounded-2xl bg-amber-300/10 border border-amber-300/20 flex items-center justify-center text-amber-200 text-xl mb-6">02</div>
-        <h3 class="text-xl font-semibold mb-3">Implantes Guiados por Computadora</h3>
-        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-          Cirugía virtual 3D de alta precisión. Recupera piezas dentales con recuperación acelerada y máxima estética.
-        </p>
-        <a href="#agendar" class="text-xs uppercase tracking-wider text-amber-200 font-semibold hover:underline">Consultar caso →</a>
-      </div>
+01
+Carillas de Porcelana Ultra-Finas
+Láminas cerámicas hechas a medida sin desgaste agresivo. Brillo, textura y translucidez idénticos al esmalte natural.
+Consultar caso →
 
-      <div class="glass-card rounded-3xl p-8 service-card">
-        <div class="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 text-xl mb-6">03</div>
-        <h3 class="text-xl font-semibold mb-3">Alineadores Invisibles 3D</h3>
-        <p class="text-slate-400 text-sm leading-relaxed mb-6">
-          Ortodoncia transparente sin brackets metálicos. Visualiza en pantalla cómo quedará tu sonrisa desde el primer día.
-        </p>
-        <a href="#agendar" class="text-xs uppercase tracking-wider text-sky-400 font-semibold hover:underline">Consultar caso →</a>
-      </div>
-    </div>
-  </section>
 
-  <section id="resultados" class="py-24 px-6 bg-slate-950/60 border-y border-white/5">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-12">
-        <span class="text-xs uppercase tracking-widest text-amber-200">Transformación Real</span>
-        <h2 class="font-serif-editorial text-3xl sm:text-5xl mt-2">Desliza para ver el cambio</h2>
-        <p class="text-slate-400 text-sm mt-3">Arrastra la línea central hacia la izquierda o derecha.</p>
-      </div>
+02
+Implantes Guiados por Computadora
+Cirugía virtual 3D de alta precisión. Recupera piezas dentales con recuperación acelerada y máxima estética.
+Consultar caso →
 
-      <div id="ba-slider" class="ba-container relative h-[380px] sm:h-[480px] rounded-3xl border border-white/10 shadow-2xl">
-        <div class="w-full h-full bg-gradient-to-br from-sky-900/40 via-slate-900 to-slate-950 flex flex-col items-center justify-center p-8 text-center">
+
+03
+Alineadores Invisibles 3D
+Ortodoncia transparente sin brackets metálicos. Visualiza en pantalla cómo quedará tu sonrisa desde el primer día.
+Consultar caso →
+
+Transformación Real
+Desliza para ver el cambio
+Mueve el cursor o tu dedo sobre la imagen para comparar el antes y el después.
 Después · Diseño Digital Aura
 
-Armonía facial y luminosidad natural
-10 Carillas Cerámicas · Sin dolor en 2 sesiones
+
+
 Antes · Diagnóstico Inicial
-Desgaste y asimetría dental
+
 ↔
-
-
-
 Reserva Prioritaria
 Agenda tu Valoración Digital 3D
 Recibe un diagnóstico estético personalizado y simulación de tu sonrisa.
@@ -232,112 +248,65 @@ Blanqueamiento & Estética General
 
 
 
-
 Solicitar mi Cita de Valoración →
 
 
-✓ ¡Solicitud recibida! Nuestro equipo de coordinación clínica te escribirá por WhatsApp en minutos.
+
+✓ ¡Solicitud recibida! Nuestro equipo clínico te escribirá por WhatsApp en minutos.
 
 💬 WhatsApp Directo
-© 2026 Aura Dental Studio · Prototipo Web Interactivo creado para demostración comercial.
+© 2026 Aura Dental Studio · Prototipo Web Interactivo para Demostración Comercial.
+// Partículas interactivas con el mouse
 const canvas = document.getElementById('hero-canvas');
 const ctx = canvas.getContext('2d');
-let particles = [];
-let mouse = { x: null, y: null };
-function resize() {
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resize);
-resize();
-window.addEventListener('mousemove', (e) => {
-mouse.x = e.x;
-mouse.y = e.y;
+let particles = [], mouse = { x: null, y: null };
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+for (let i = 0; i < 80; i++) {
+particles.push({
+x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+r: Math.random() * 2 + 0.8, vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7
 });
-class Particle {
-constructor() {
-this.x = Math.random() * canvas.width;
-this.y = Math.random() * canvas.height;
-this.size = Math.random() * 2 + 0.5;
-this.speedX = (Math.random() - 0.5) * 0.6;
-this.speedY = (Math.random() - 0.5) * 0.6;
 }
-update() {
-this.x += this.speedX;
-this.y += this.speedY;
-if (this.x > canvas.width) this.x = 0;
-if (this.x < 0) this.x = canvas.width;
-if (this.y > canvas.height) this.y = 0;
-if (this.y < 0) this.y = canvas.height;
-if (mouse.x && mouse.y) {
-const dx = mouse.x - this.x;
-const dy = mouse.y - this.y;
-const dist = Math.sqrt(dx * dx + dy * dy);
-if (dist < 140) {
-this.x -= dx * 0.02;
-this.y -= dy * 0.02;
-}
-}
-}
-draw() {
-ctx.fillStyle = 'rgba(56, 189, 248, 0.7)';
-ctx.beginPath();
-ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-ctx.fill();
-}
-}
-for (let i = 0; i < 85; i++) particles.push(new Particle());
-function animateParticles() {
+function draw() {
 ctx.clearRect(0, 0, canvas.width, canvas.height);
-for (let i = 0; i < particles.length; i++) {
-particles[i].update();
-particles[i].draw();
-for (let j = i; j < particles.length; j++) {
-const dx = particles[i].x - particles[j].x;
-const dy = particles[i].y - particles[j].y;
-const dist = Math.sqrt(dx * dx + dy * dy);
-if (dist < 110) {
-ctx.strokeStyle = rgba(56, 189, 248, ${0.15 - dist / 800});
-ctx.lineWidth = 0.6;
-ctx.beginPath();
-ctx.moveTo(particles[i].x, particles[i].y);
-ctx.lineTo(particles[j].x, particles[j].y);
-ctx.stroke();
+particles.forEach((p, i) => {
+p.x += p.vx; p.y += p.vy;
+if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+if (mouse.x) {
+let dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+if (d < 140) { p.x -= dx * 0.02; p.y -= dy * 0.02; }
+}
+ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+for (let j = i + 1; j < particles.length; j++) {
+let d = Math.hypot(p.x - particles[j].x, p.y - particles[j].y);
+if (d < 115) {
+ctx.strokeStyle = rgba(56, 189, 248, ${0.18 - d / 700});
+ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
 }
 }
-}
-requestAnimationFrame(animateParticles);
-}
-animateParticles();
-gsap.registerPlugin(ScrollTrigger);
-gsap.from('.hero-reveal', {
-y: 35,
-opacity: 0,
-duration: 1,
-stagger: 0.15,
-ease: 'power3.out'
 });
-gsap.from('.service-card', {
-scrollTrigger: { trigger: '#servicios', start: 'top 80%' },
-y: 40,
-opacity: 0,
-duration: 0.8,
-stagger: 0.15
-});
+requestAnimationFrame(draw);
+}
+draw();
+// Deslizador Antes y Después
 const slider = document.getElementById('ba-slider');
-const beforeBox = document.getElementById('ba-before');
-const handle = document.getElementById('ba-handle');
-function moveSlider(clientX) {
-const rect = slider.getBoundingClientRect();
-let pos = ((clientX - rect.left) / rect.width) * 100;
-pos = Math.max(5, Math.min(95, pos));
-beforeBox.style.width = pos + '%';
-handle.style.left = pos + '%';
+const before = document.getElementById('ba-before');
+const knob = document.getElementById('ba-knob');
+function move(x) {
+const r = slider.getBoundingClientRect();
+let pos = Math.max(5, Math.min(95, ((x - r.left) / r.width) * 100));
+before.style.width = pos + '%';
+knob.style.left = pos + '%';
 }
-slider.addEventListener('mousemove', (e) => moveSlider(e.clientX));
-slider.addEventListener('touchmove', (e) => moveSlider(e.touches.clientX));
-document.getElementById('booking-form').addEventListener('submit', (e) => {
+slider.addEventListener('mousemove', e => move(e.clientX));
+slider.addEventListener('touchmove', e => move(e.touches[0].clientX));
+// Formulario
+document.getElementById('booking-form').addEventListener('submit', e => {
 e.preventDefault();
-document.getElementById('form-success').classList.remove('hidden');
+document.getElementById('form-success').style.display = 'block';
 e.target.reset();
 });
